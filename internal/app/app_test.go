@@ -14,13 +14,19 @@ func TestRun(t *testing.T) {
 		want    int
 	}{
 		// 引数が1つあるとき、最初の引数を標準出力へ出して成功することを確認する。
-		{name: "message", args: []string{"hello"}, wantOut: "hello\n", wantErr: "", want: 0},
+		{name: "message", args: []string{"hello"}, wantOut: "hello\n", wantErr: "", want: ExitOK},
 		// 境界値として引数が0個のとき、usageを標準エラーへ出して失敗することを確認する。
-		{name: "no args", args: []string{}, wantOut: "", wantErr: "usage: try-go-cli <message>\n", want: 1},
+		{name: "no args", args: []string{}, wantOut: "", wantErr: "usage: try-go-cli [--version] <message>\n", want: ExitUsageError},
 		// 境界値として空文字の引数を渡したとき、空行を標準出力へ出して成功することを確認する。
-		{name: "empty message", args: []string{""}, wantOut: "\n", wantErr: "", want: 0},
+		{name: "empty message", args: []string{""}, wantOut: "\n", wantErr: "", want: ExitOK},
 		// マルチバイト文字を渡したとき、内容を変えずに標準出力へ出すことを確認する。
-		{name: "multibyte message", args: []string{"こんにちは"}, wantOut: "こんにちは\n", wantErr: "", want: 0},
+		{name: "multibyte message", args: []string{"こんにちは"}, wantOut: "こんにちは\n", wantErr: "", want: ExitOK},
+		// --helpを指定したとき、usageを標準出力へ出して成功することを確認する。
+		{name: "help", args: []string{"--help"}, wantOut: "usage: try-go-cli [--version] <message>\n", wantErr: "", want: ExitOK},
+		// --versionを指定したとき、バージョンを標準出力へ出して成功することを確認する。
+		{name: "version", args: []string{"--version"}, wantOut: "try-go-cli dev\n", wantErr: "", want: ExitOK},
+		// 未知のフラグを指定したとき、flagのエラーとusageを標準エラーへ出して失敗することを確認する。
+		{name: "unknown flag", args: []string{"--unknown"}, wantOut: "", wantErr: "flag provided but not defined: -unknown\nusage: try-go-cli [--version] <message>\n", want: ExitUsageError},
 	}
 
 	for _, tt := range tests {

@@ -88,7 +88,19 @@ mise run run
 出力:
 
 ```text
-usage: try-go-cli <message>
+usage: try-go-cli [--version] <message>
+```
+
+ヘルプを表示します。
+
+```sh
+mise run run -- --help
+```
+
+バージョンを表示します。
+
+```sh
+mise run run -- --version
 ```
 
 ## ビルドしたCLIの実行
