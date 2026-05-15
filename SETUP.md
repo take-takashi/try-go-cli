@@ -61,6 +61,12 @@ mise run check
 
 `fmt`, `vet`, `test` をまとめて実行します。
 
+```sh
+mise run build
+```
+
+ローカル実行用のバイナリを `bin/try-go-cli` にビルドします。
+
 ## CLIの実行
 
 ```sh
@@ -83,4 +89,17 @@ mise run run
 
 ```text
 usage: try-go-cli <message>
+```
+
+## ビルドしたCLIの実行
+
+```sh
+mise run build
+./bin/try-go-cli hello
+```
+
+出力:
+
+```text
+hello
 ```

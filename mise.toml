@@ -25,6 +25,10 @@ run = "go mod tidy"
 description = "Run the CLI"
 run = "go run ./cmd/try-go-cli"
 
+[tasks.build]
+description = "Build the CLI for local development"
+run = "go build -o bin/try-go-cli ./cmd/try-go-cli"
+
 [tasks.check]
 description = "Run all checks"
 depends = ["fmt", "vet", "test"]
