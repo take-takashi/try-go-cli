@@ -1,0 +1,30 @@
+[tools]
+go = "1.26.3"
+
+[env]
+# Go自身に別バージョンのtoolchainを自動取得させず、miseで入れたGoだけを使う
+GOTOOLCHAIN = "local"
+
+[tasks.fmt]
+description = "Format Go files"
+run = "go fmt ./..."
+
+[tasks.vet]
+description = "Run go vet"
+run = "go vet ./..."
+
+[tasks.test]
+description = "Run tests"
+run = "go test ./..."
+
+[tasks.tidy]
+description = "Sync go.mod and go.sum"
+run = "go mod tidy"
+
+[tasks.run]
+description = "Run the CLI"
+run = "go run ./cmd/try-go-cli"
+
+[tasks.check]
+description = "Run all checks"
+depends = ["fmt", "vet", "test"]
